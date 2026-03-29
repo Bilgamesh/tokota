@@ -94,9 +94,10 @@ pub const Runtime = enum {
     bun,
     deno,
     electron,
+    keepassage,
     node,
 
     pub fn nameLenMax() comptime_int {
-        return @tagName(Runtime.electron).len;
+        return @tagName(Runtime.keepassage).len;
     }
 };

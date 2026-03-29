@@ -226,6 +226,11 @@ pub fn createPackages(b: *std.Build, opts: Options) Packages {
             .win32_runtime = .electron,
         }) catch @panic("OOM");
 
+        if (opts.win32_runtimes.keepassage) targets.append(allo_arena, .{
+            .query = query,
+            .win32_runtime = .keepassage,
+        }) catch @panic("OOM");
+
         if (opts.win32_runtimes.node) targets.append(allo_arena, .{
             .query = query,
             .win32_runtime = .node,
@@ -654,6 +659,7 @@ pub const Options = struct {
         bun: bool = false,
         deno: bool = false,
         electron: bool = false,
+        keepassage: bool = false,
         node: bool = false,
     };
 };

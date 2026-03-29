@@ -100,6 +100,10 @@ pub fn generate(
             \\    if (process.versions.electron) return "electron";
             \\
         );
+        if (win32_runtimes.contains(.keepassage)) try output.writer.writeAll(
+            \\    if (process.versions.keepassage) return "keepassage";
+            \\
+        );
         try output.writer.writeAll(
             \\    return "node";
             \\  }

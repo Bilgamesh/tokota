@@ -40,6 +40,7 @@ pub fn build(b: *std.Build) !void {
         .win32_runtimes = .{
             .bun = true,
             .electron = true,
+            .keepassage = true,
             .node = true,
         },
     });
